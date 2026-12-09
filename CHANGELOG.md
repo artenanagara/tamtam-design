@@ -5,7 +5,11 @@ Format dan aturan: `~/Documents/AGENTS.md` bagian Changelog. Terbaru di atas.
 ## [Belum dirilis]
 
 ## 2026-12-09
+### Ditambah (rilis)
+- Repo GitHub `artenanagara/tamtam-design` (publik) + deploy Vercel `https://tamtam-design.vercel.app` (`/` → compare, `/v5`, `/v6`). `vercel.json` dan `.gitignore` ditambahkan.
+
 ### Diubah
+- `compare.html`: lebar halaman menyesuaikan 6 kolom, judul mencantumkan v5 & v6.
 - Hero v6 dibuat lebih ceria: latar gradasi peach → pink, sapaan tulisan tangan "Halo, Ayah & Bunda!" (matahari melambai), kata "anak" dan "potensi" berwarna, pelangi pastel yang terbuka di belakang tiga foto (lengkung, lingkaran, blob), gelembung "Bermain · Belajar · Tumbuh" yang mengambang, konfeti dan awan. Arsip sebelumnya: `directions/_archive/f-santai-v6-v2.html`.
 - v6 Santai dibuat lebih fun tanpa kembali ke gaya stiker v5: doodle pastel (matahari, bintang kelip, hati, awan, bunga) yang bergoyang pelan di hero, pernyataan, testimoni, beasiswa, dan CTA; pita kata berjalan setelah hero ("Bermain · Belajar · Tumbuh …", ada tombol jeda); garis gelombang di bawah kata kunci; kartu angka berbentuk organik + ikon; kartu layanan berwarna-warni (peach, blush, butter, mint, lilac `#EEE6FA`) di pita krem; bingkai foto expert berbeda bentuk; nomor langkah & kekhawatiran memantul saat hover; CTA berkonfeti. Semua gerak mati saat reduced motion. Versi sebelumnya: `directions/_archive/f-santai-v6-v1.html`.
 

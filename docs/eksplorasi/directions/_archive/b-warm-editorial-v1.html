@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arah B · Warm Editorial — TamTam Therapy Centre</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --color-bg-page:#FAF2EC; --color-bg-surface:#FFFAF6; --color-bg-blue:#DCE3EF; --color-bg-butter:#F1E6C8; --color-bg-blush:#F3DCD3;
+  --color-bg-ink:#221B18; --color-text-primary:#221B18; --color-text-secondary:#5A4D47; --color-text-on-dark:#FFFAF6; --color-text-on-dark-muted:#D9CEC8;
+  --color-brand-coral:#A8423F; --color-brand-coral-light:#EA797B; --color-border:#E3D3C8; --color-focus:#A8423F;
+  --font-display:'Instrument Serif', Georgia, serif; --font-body:'Plus Jakarta Sans', system-ui, sans-serif;
+  --radius-sm:8px; --radius-md:20px; --radius-lg:28px; --radius-pill:999px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--color-bg-page);color:var(--color-text-primary);font:400 18px/30px var(--font-body)}
+img{display:block}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--color-focus);outline-offset:3px;border-radius:var(--radius-sm)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.skip{position:absolute;left:16px;top:-60px;background:var(--color-bg-ink);color:var(--color-text-on-dark);padding:12px 16px;border-radius:var(--radius-sm)}
+.skip:focus{top:16px}
+.page{display:flex;flex-direction:column;align-items:center}
+.container{width:1200px;display:flex;flex-direction:column;gap:56px}
+.section{width:100%;display:flex;justify-content:center;padding:112px 0}
+em,.it{font-family:var(--font-display);font-style:italic;font-weight:400}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border:1px solid var(--color-border);border-radius:var(--radius-pill);font:500 14px/20px var(--font-body);color:var(--color-text-secondary);align-self:flex-start;background:var(--color-bg-surface)}
+.pill-dot{width:8px;height:8px;border-radius:var(--radius-pill);background:var(--color-brand-coral-light)}
+.display{font:500 88px/92px var(--font-body);letter-spacing:-3px}
+.display em{font-size:100px;letter-spacing:-1px}
+.h2{font:500 56px/64px var(--font-body);letter-spacing:-2px}
+.h2 em{font-size:64px;letter-spacing:0}
+.h3{font:600 22px/30px var(--font-body);letter-spacing:-.3px}
+.statement{font:500 44px/58px var(--font-body);letter-spacing:-1.2px;width:1000px}
+.statement em{font-size:50px;letter-spacing:0}
+.muted{color:var(--color-text-secondary)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 24px;border-radius:var(--radius-pill);font:600 16px/24px var(--font-body);text-decoration:none;border:1.5px solid transparent}
+.btn-dark{background:var(--color-bg-ink);color:var(--color-text-on-dark)}
+.btn-dot{width:8px;height:8px;border-radius:var(--radius-pill);background:var(--color-brand-coral-light)}
+.btn-outline{border-color:var(--color-text-primary)}
+.btn-light{background:var(--color-bg-surface);color:var(--color-text-primary)}
+.icon{width:20px;height:20px;flex:none}
+
+/* header */
+.header{width:100%;display:flex;justify-content:center;padding:20px 0}
+.header-inner{width:1240px;display:flex;align-items:center;justify-content:space-between;padding:12px 12px 12px 28px;background:var(--color-bg-surface);border:1px solid var(--color-border);border-radius:var(--radius-pill)}
+.nav{display:flex;gap:28px;font:500 15px/22px var(--font-body)}
+.nav a{text-decoration:none}
+
+/* hero */
+.hero{display:flex;flex-direction:column;gap:40px;align-items:center;text-align:center}
+.hero .pill{align-self:center}
+.hero-sub{font:400 20px/32px var(--font-body);color:var(--color-text-secondary);width:640px}
+.hero-actions{display:flex;gap:12px}
+.hero-gallery{display:flex;gap:16px;width:100%}
+.hero-gallery img{height:420px;object-fit:cover;border-radius:var(--radius-lg)}
+
+/* approach */
+.approach{display:flex;gap:24px;align-items:stretch}
+.approach-photo{width:560px;height:600px;object-fit:cover;border-radius:var(--radius-lg)}
+.approach-card{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:8px;padding:40px;background:var(--color-bg-blue);border-radius:var(--radius-lg)}
+.principle{display:flex;gap:24px;padding:20px 0;border-bottom:1px solid rgba(34,27,24,.15)}
+.principle:last-child{border-bottom:0}
+.principle-num{font:400 36px/40px var(--font-display);font-style:italic;width:48px;flex:none}
+.principle-body{display:flex;flex-direction:column;gap:4px}
+.principle-body p{font:400 16px/26px var(--font-body);color:var(--color-text-secondary)}
+.areas{display:flex;flex-wrap:wrap;gap:8px}
+.area{padding:6px 14px;background:var(--color-bg-surface);border-radius:var(--radius-pill);font:500 14px/20px var(--font-body)}
+
+/* quote */
+.quote-band{background:var(--color-bg-butter)}
+.quote{display:flex;flex-direction:column;gap:32px;align-items:center;text-align:center}
+.quote-text{font:400 52px/64px var(--font-display);width:1000px}
+.quote-by{display:flex;flex-direction:column;gap:2px;font:500 16px/24px var(--font-body)}
+
+/* services */
+.svc-grid{display:flex;flex-wrap:wrap;gap:24px}
+.svc{width:384px;display:flex;flex-direction:column;gap:16px;text-decoration:none}
+.svc img{width:384px;height:260px;object-fit:cover;border-radius:var(--radius-md)}
+.svc-meta{display:flex;justify-content:space-between;align-items:center}
+.svc-meta .h3{font-size:24px}
+.svc-arrow{width:40px;height:40px;border-radius:var(--radius-pill);border:1px solid var(--color-border);display:flex;align-items:center;justify-content:center}
+
+/* experts */
+.exp-grid{display:flex;gap:24px}
+.exp{flex:1;display:flex;flex-direction:column;gap:14px}
+.exp img,.exp-ph{width:100%;height:360px;object-fit:cover;object-position:top;border-radius:var(--radius-lg);background:var(--color-bg-blush)}
+.exp-ph{display:flex;align-items:center;justify-content:center;font:500 14px/20px var(--font-body);color:var(--color-text-secondary)}
+.exp-role{font:400 15px/22px var(--font-body);color:var(--color-text-secondary)}
+
+/* schools */
+.schools{display:flex;gap:64px;align-items:center;padding:72px;background:var(--color-bg-ink);color:var(--color-text-on-dark);border-radius:var(--radius-lg)}
+.schools-text{flex:1;display:flex;flex-direction:column;gap:24px}
+.schools-text p{color:var(--color-text-on-dark-muted)}
+.schools-list{display:flex;flex-direction:column;gap:10px;list-style:none;color:var(--color-text-on-dark-muted);font:400 16px/24px var(--font-body)}
+.schools img{width:440px;height:400px;object-fit:cover;border-radius:var(--radius-md)}
+
+/* locations */
+.loc-grid{display:flex;gap:16px}
+.loc{flex:1;display:flex;flex-direction:column;gap:16px;padding:16px 16px 24px;background:var(--color-bg-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg)}
+.loc img,.loc-ph{width:100%;height:180px;object-fit:cover;border-radius:var(--radius-md);background:var(--color-bg-blush)}
+.loc-ph{display:flex;align-items:center;justify-content:center;font:500 14px/20px var(--font-body);color:var(--color-text-secondary)}
+.loc-body{display:flex;flex-direction:column;gap:6px;padding:0 8px;flex:1}
+.loc-body p{font:400 15px/24px var(--font-body);color:var(--color-text-secondary)}
+.loc-city{font:400 36px/40px var(--font-display)}
+.loc-link{padding:0 8px;font:600 15px/22px var(--font-body);display:inline-flex;gap:8px;align-items:center;text-underline-offset:4px}
+
+/* cta */
+.cta{display:flex;flex-direction:column;gap:32px;align-items:center;text-align:center;padding:96px;background:var(--color-bg-blush);border-radius:var(--radius-lg)}
+
+.footer{width:100%;display:flex;justify-content:center;padding:56px 0;border-top:1px solid var(--color-border)}
+.footer-inner{width:1200px;display:flex;justify-content:space-between;gap:48px;font:400 15px/24px var(--font-body);color:var(--color-text-secondary)}
+.footer-col{display:flex;flex-direction:column;gap:10px}
+.footer-h{font:600 15px/22px var(--font-body);color:var(--color-text-primary)}
+</style>
+<link rel="stylesheet" href="motion.css">
+</head>
+<body data-progress>
+<a class="skip" href="#main" data-figma-ignore>Lewati ke konten utama</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<div class="page" data-name="Home / B Warm Editorial">
+<header data-drop class="header" data-name="Header">
+  <div class="header-inner">
+    <a href="#" aria-label="TamTam Therapy Centre, ke beranda"><img src="https://tamtam.co.id/konten/uploads/2026/07/Logo-Tam-Tam-Theraphy-Centre.webp" alt="TamTam Therapy Centre" width="160" height="44" style="object-fit:contain;object-position:left"></a>
+    <nav data-underline class="nav" aria-label="Menu utama"><a href="#">Layanan</a><a href="#">Untuk Sekolah</a><a href="#">Tentang Kami</a><a href="#">Lokasi</a><a href="#">Artikel</a></nav>
+    <a class="btn btn-dark" data-magnetic href="#"><span class="btn-dot"></span>Booking Konsultasi</a>
+  </div>
+</header>
+
+<main id="main" class="page" style="width:100%">
+<section class="section" data-name="Hero" aria-labelledby="hero-title" style="padding-top:72px">
+  <div class="container"><div class="hero">
+    <span class="pill" data-reveal><span class="pill-dot"></span>Pusat Terapi &amp; Tumbuh Kembang Anak</span>
+    <h1 class="display" data-split id="hero-title">Setiap anak punya potensi<br>yang <em>luar biasa.</em></h1>
+    <p class="hero-sub" data-reveal style="--m-delay:350ms">Kami membantu anak berkebutuhan khusus tumbuh dengan caranya sendiri — bersama keluarga, di ruang yang terasa seperti rumah.</p>
+    <div class="hero-actions" data-reveal style="--m-delay:500ms"><a class="btn btn-dark" data-magnetic href="#"><span class="btn-dot"></span>Booking Konsultasi</a><a class="btn btn-outline" href="#">Kenali pendekatan kami</a></div>
+    <div class="hero-gallery" data-scale-scroll data-wipe-stagger data-name="Hero Gallery">
+      <img src="https://tamtam.co.id/konten/uploads/2026/03/Terapi-Applied-Behavior-Analysis-ABA-untuk-Anak-The-TamTam-Therapy-Centre.webp" data-wipe alt="Sesi terapi ABA di TamTam" width="380" height="420" style="width:380px">
+      <img src="https://tamtam.co.id/konten/uploads/2026/03/Terapi-Okupasi-Anak-untuk-Kemandirian-Sehari-hari-di-The-TamTam-Therapy-Centre.webp" data-wipe alt="Anak berlatih kemandirian dalam terapi okupasi" width="436" height="420" style="width:436px">
+      <img src="https://tamtam.co.id/konten/uploads/2026/03/Wawancara-dan-Observasi-Terintegrasi-Anak-The-TamTam-Therapy-Centre.webp" data-wipe alt="Terapis mengobservasi anak bersama orang tua" width="352" height="420" style="width:352px">
+    </div>
+  </div></div>
+</section>
+
+<section class="section" data-name="Statement" aria-label="Tentang TamTam" style="padding-top:0">
+  <div class="container" style="gap:24px">
+    <span class="pill"><span class="pill-dot"></span>Tentang TamTam</span>
+    <p class="statement" data-scrub>Kami percaya kemajuan anak tumbuh dari <em>hubungan</em> — antara anak, terapis, dan keluarga yang terus belajar <em>bersama.</em></p>
+  </div>
+</section>
+
+<section class="section" data-name="Approach" aria-labelledby="appr-title" style="padding-top:0">
+  <div class="container"><div class="approach">
+    <img class="approach-photo" data-parallax="0.18" src="https://tamtam.co.id/konten/uploads/2026/03/Tim-The-TamTam-Therapy-Centre-Profesional-untuk-Terapi-Anak.jpg" alt="Tim terapis dan psikolog TamTam" width="560" height="600">
+    <div class="approach-card" data-stagger="120" data-name="Approach Card">
+      <h2 class="h3" id="appr-title" style="font:600 14px/20px var(--font-body);letter-spacing:1px">PENDEKATAN KAMI</h2>
+      <div class="principle"><span class="principle-num">01</span><div class="principle-body"><h3 class="h3">Holistik, tidak sepotong-sepotong</h3><p>Sepuluh area perkembangan dilihat sebagai satu kesatuan.</p><div class="areas" style="padding-top:8px"><span class="area">Sensorik</span><span class="area">Motorik</span><span class="area">Bahasa</span><span class="area">Komunikasi</span><span class="area">Kognitif</span><span class="area">Perilaku</span><span class="area">+4</span></div></div></div>
+      <div class="principle"><span class="principle-num">02</span><div class="principle-body"><h3 class="h3">Kurikulum berbasis ABA</h3><p>Target terukur, dievaluasi berkala, dijelaskan dengan bahasa sederhana.</p></div></div>
+      <div class="principle"><span class="principle-num">03</span><div class="principle-body"><h3 class="h3">Keluarga ikut berperan</h3><p>Orang tua dilibatkan agar latihan berlanjut di rumah.</p></div></div>
+      <div class="principle"><span class="principle-num">04</span><div class="principle-body"><h3 class="h3">Terapis &amp; psikolog berpengalaman</h3><p>Analis perilaku, terapis wicara, dan psikolog klinis dalam satu tim.</p></div></div>
+    </div>
+  </div></div>
+</section>
+
+<section class="section quote-band" data-name="Quote" aria-label="Testimoni orang tua">
+  <div class="container"><figure class="quote">
+    <blockquote class="quote-text" data-split>“Saya senang TamTam memberi kesan aman dan nyaman untuk anak saya, sehingga dia senang melewati setiap sesi.”</blockquote>
+    <figcaption class="quote-by"><span>Bunda Ghitami</span><span class="muted">Orang tua</span></figcaption>
+  </figure></div>
+</section>
+
+<section class="section" data-name="Services" aria-labelledby="svc-title">
+  <div class="container">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end"><h2 class="h2" data-split id="svc-title">Layanan yang tumbuh<br><em>bersama anak.</em></h2><a class="btn btn-outline" href="#">Semua layanan</a></div>
+    <div class="svc-grid" data-stagger="90" data-name="Service Cards">
+      <a class="svc" data-lift href="#"><img src="https://tamtam.co.id/konten/uploads/2026/03/Terapi-Applied-Behavior-Analysis-ABA-untuk-Anak-The-TamTam-Therapy-Centre.webp" alt="" width="384" height="260"><div class="svc-meta"><span class="h3">Terapi ABA</span><span class="svc-arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></div><p class="muted">Perilaku, komunikasi, dan kemandirian.</p></a>
+      <a class="svc" data-lift href="#"><img src="https://tamtam.co.id/konten/uploads/2026/03/Terapi-Wicara-Anak-untuk-Komunikasi-dan-Bahasa-di-The-TamTam-Therapy-Centre-Jakarta.webp" alt="" width="384" height="260"><div class="svc-meta"><span class="h3">Terapi Wicara</span><span class="svc-arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></div><p class="muted">Bahasa, artikulasi, dan komunikasi.</p></a>
+      <a class="svc" data-lift href="#"><img src="https://tamtam.co.id/konten/uploads/2026/03/Terapi-Okupasi-Anak-untuk-Kemandirian-Sehari-hari-di-The-TamTam-Therapy-Centre.webp" alt="" width="384" height="260"><div class="svc-meta"><span class="h3">Terapi Okupasi</span><span class="svc-arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></div><p class="muted">Motorik dan aktivitas sehari-hari.</p></a>
+      <a class="svc" data-lift href="#"><img src="https://tamtam.co.id/konten/uploads/2026/03/Kegiatan-Terapi-Sensori-Integrasi-Anak-di-The-TamTam-Therapy-Centre.webp" alt="" width="384" height="260"><div class="svc-meta"><span class="h3">Sensori Integrasi</span><span class="svc-arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></div><p class="muted">Regulasi dan respons sensorik.</p></a>
+      <a class="svc" data-lift href="#"><img src="https://tamtam.co.id/konten/uploads/2026/03/Terapi-Remedial-untuk-Anak-dengan-Kesulitan-Belajar-di-The-TamTam-Therapy-Centre.webp" alt="" width="384" height="260"><div class="svc-meta"><span class="h3">Terapi Remedial</span><span class="svc-arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></div><p class="muted">Membaca, menulis, dan berhitung.</p></a>
+      <a class="svc" data-lift href="#"><img src="https://tamtam.co.id/konten/uploads/2026/03/Asesmen-Kesiapan-Sekolah-Tes-IQ-Anak-di-The-TamTam-Therapy-Centre.webp" alt="" width="384" height="260"><div class="svc-meta"><span class="h3">Layanan Psikologi</span><span class="svc-arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></div><p class="muted">Asesmen kesiapan sekolah dan tes IQ.</p></a>
+    </div>
+  </div>
+</section>
+
+<section class="section" data-name="Experts" aria-labelledby="exp-title" style="padding-top:0">
+  <div class="container">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end"><h2 class="h2" data-split id="exp-title">Wajah di balik<br><em>harapan mereka.</em></h2><a class="btn btn-outline" href="#">Kenali semua expert</a></div>
+    <div class="exp-grid" data-stagger="110" data-name="Expert Cards">
+      <article class="exp"><img src="https://tamtam.co.id/konten/uploads/2026/03/Foto-Puti-Miftahul-Hasanah-Direktur-dan-Terapis-Wicara-TamTam-Therapy-Centre.webp" alt="Puti Miftahul Hasanah" width="282" height="360"><h3 class="h3">Puti Miftahul Hasanah, S.Tr.Kes</h3><p class="exp-role">Direktur · Terapis Wicara</p></article>
+      <article class="exp"><img src="https://tamtam.co.id/konten/uploads/2026/03/Foto-Gracillia-Putri-Psikolog-Klinis-The-TamTam-Therapy-Centre.webp" alt="Gracillia Putri" width="282" height="360"><h3 class="h3">Gracillia Putri, M.Psi., Psikolog</h3><p class="exp-role">Psikolog Klinis</p></article>
+      <article class="exp"><img src="https://tamtam.co.id/konten/uploads/2026/03/Foto-Adzillah-Izmi-Syahidah-Psikolog-Klinis-The-TamTam-Therapy-Centre.webp" alt="Adzillah Izmi Syahidah" width="282" height="360"><h3 class="h3">Adzillah Izmi Syahidah, M.Psi., Psikolog</h3><p class="exp-role">Psikolog Klinis</p></article>
+      <article class="exp"><div class="exp-ph">Foto menyusul</div><h3 class="h3">Raras, Psikolog</h3><p class="exp-role">Psikolog · TamTam Semarang</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section" data-name="Schools" aria-labelledby="sch-title" style="padding-top:0">
+  <div class="container"><div class="schools">
+    <div class="schools-text">
+      <span class="pill" style="background:transparent;color:var(--color-text-on-dark-muted);border-color:rgba(255,250,246,.3)"><span class="pill-dot"></span>Untuk Sekolah &amp; Lembaga</span>
+      <h2 class="h2" data-split id="sch-title">Sekolah inklusi yang lebih <em>siap.</em></h2>
+      <p>Pelatihan guru, shadow teacher, asesmen kesiapan sekolah, dan workshop pola asuh untuk komunitas orang tua.</p>
+      <ul class="schools-list"><li>✓&nbsp; Blossom International School Jakarta</li><li>✓&nbsp; TK PGRI An-Nahl Sukabumi</li><li>✓&nbsp; SDN 09 Pekayon Pagi Jakarta Timur</li></ul>
+      <a class="btn btn-light" href="#" style="align-self:flex-start">Ajukan kerja sama</a>
+    </div>
+    <img src="https://tamtam.co.id/konten/uploads/2026/03/Workshop-Pola-Asuh-Anak-ABK-Bersama-Blossom-International-School-Jakarta.jpg" data-parallax="0.12" alt="Workshop pola asuh anak ABK bersama Blossom International School Jakarta" width="440" height="400">
+  </div></div>
+</section>
+
+<section class="section" data-name="Locations" aria-labelledby="loc-title" style="padding-top:0">
+  <div class="container">
+    <h2 class="h2" data-split id="loc-title">Datang dan rasakan <em>suasananya.</em></h2>
+    <div class="loc-grid" data-stagger="100" data-name="Location Cards">
+      <article class="loc" data-lift><img src="https://tamtam.co.id/konten/uploads/2026/03/Lokasi-The-TamTam-Therapy-Centre-Wilayah-Puri-Jakarta.jpeg" alt="" width="270" height="180"><div class="loc-body"><h3 class="loc-city">Puri</h3><p>Jl. Pulau Panjang VI Blok M7 No.28, Kembangan, Jakarta Barat</p></div><a class="loc-link" href="#">Hubungi via WhatsApp <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></article>
+      <article class="loc" data-lift><img src="https://tamtam.co.id/konten/uploads/2026/03/Lokasi-The-TamTam-Therapy-Centre-Sukabumi.jpg" alt="" width="270" height="180"><div class="loc-body"><h3 class="loc-city">Sukabumi</h3><p>Jl. Surya Kencana No. 95, Selabatu, Cikole</p></div><a class="loc-link" href="#">Hubungi via WhatsApp <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></article>
+      <article class="loc" data-lift><img src="https://tamtam.co.id/konten/uploads/2026/03/Lokasi-The-TamTam-Therapy-Centre-Garut.jpeg" alt="" width="270" height="180"><div class="loc-body"><h3 class="loc-city">Garut</h3><p>Ruko Intan Business Center Blok C No. 27-28, Jl. Pramuka</p></div><a class="loc-link" href="#">Hubungi via WhatsApp <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></article>
+      <article class="loc" data-lift><div class="loc-ph">Foto cabang menyusul</div><div class="loc-body"><h3 class="loc-city">Semarang</h3><p>Jl. Plampitan No. 80, Bangun Harjo, Semarang Tengah</p></div><a class="loc-link" href="#">Hubungi via WhatsApp <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></article>
+    </div>
+  </div>
+</section>
+
+<section class="section" data-name="Closing CTA" aria-labelledby="cta-title" style="padding-top:0">
+  <div class="container"><div class="cta" data-reveal="scale">
+    <h2 class="h2" data-split id="cta-title">Siap memulai? <em>Kami di sini.</em></h2>
+    <p class="muted" style="width:560px">Konsultasi dan asesmen awal mulai Rp 500.000 per anak. Ceritakan kondisi anak, kami bantu tentukan langkah pertama.</p>
+    <a class="btn btn-dark" data-magnetic href="#"><span class="btn-dot"></span>Booking Konsultasi</a>
+  </div></div>
+</section>
+</main>
+
+<footer class="footer" data-name="Footer"><div class="footer-inner">
+  <div class="footer-col" style="width:360px"><span class="footer-h">TamTam Therapy Centre</span><p>Pusat Terapi &amp; Tumbuh Kembang Anak. Puri · Sukabumi · Garut · Semarang.</p></div>
+  <div class="footer-col"><span class="footer-h">Layanan</span><a href="#">Terapi</a><a href="#">Layanan Psikologi</a><a href="#">Pelatihan</a><a href="#">Beasiswa Terapi</a></div>
+  <div class="footer-col"><span class="footer-h">TamTam</span><a href="#">Tentang Kami</a><a href="#">Untuk Sekolah</a><a href="#">Karier</a><a href="#">Aksesibilitas</a></div>
+  <div class="footer-col"><span class="footer-h">Kontak</span><a href="mailto:thetamtam.official@gmail.com">thetamtam.official@gmail.com</a></div>
+</div></footer>
+</div>
+<script src="motion.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+/* TamTam — lapisan animasi eksplorasi.
+   Semua state "tersembunyi" hanya berlaku saat <html class="m"> (diset motion.js),
+   jadi tanpa JS / prefers-reduced-motion / tombol "Matikan animasi" konten tetap tampil normal. */
+:root{ --m-ease:cubic-bezier(.16,1,.3,1); --m-ease-soft:cubic-bezier(.33,1,.68,1); --m-dur:1000ms; }
+
+/* Accordion & FAQ halus (progresif: Chrome/Edge 131+) */
+:root{ interpolate-size:allow-keywords; }
+html.m details::details-content{ height:0; overflow:clip; transition:height 500ms var(--m-ease), content-visibility 500ms allow-discrete; }
+html.m details[open]::details-content{ height:auto; }
+
+/* Fade-up */
+html.m [data-reveal]{ opacity:0; transform:translateY(40px); transition:opacity var(--m-dur) var(--m-ease), transform var(--m-dur) var(--m-ease); transition-delay:var(--m-delay,0ms); }
+html.m [data-reveal].is-in{ opacity:1; transform:none; }
+html.m [data-reveal="soft"]{ transform:translateY(16px); transition-duration:1400ms; transition-timing-function:var(--m-ease-soft); }
+html.m [data-reveal="right"]{ transform:translateX(60px); }
+html.m [data-reveal="scale"]{ transform:scale(.92); }
+
+/* Judul per kata dengan mask */
+.m-w{ display:inline-block; overflow:hidden; vertical-align:bottom; padding-bottom:.12em; margin-bottom:-.12em; }
+.m-wi{ display:inline-block; }
+html.m [data-split] .m-wi{ transform:translateY(110%) rotate(4deg); transform-origin:0 100%; transition:transform 1100ms var(--m-ease); transition-delay:var(--m-delay,0ms); }
+html.m [data-split].is-in .m-wi{ transform:none; }
+
+/* Teks terbaca saat di-scroll */
+html.m [data-scrub] .m-sw{ opacity:var(--o,.18); transition:opacity 200ms linear; }
+
+/* Pembungkus gambar (parallax / wipe) */
+.m-img{ overflow:hidden; display:block; flex:none; }
+.m-img > img{ width:100%!important; height:100%!important; }
+/* clip-path dipasang di <img>, bukan di pembungkus yang dipantau IntersectionObserver
+   (clip-path penuh pada target membuat observer menganggapnya tak terlihat → foto tak pernah muncul) */
+html.m .m-img[data-wipe] > img{ clip-path:inset(100% 0 0 0); transform:scale(1.25); transition:clip-path 1400ms var(--m-ease), transform 1800ms var(--m-ease); transition-delay:var(--m-delay,0ms); }
+html.m .m-img[data-wipe].is-in > img{ clip-path:inset(0 0 0 0); transform:scale(var(--px-scale,1)) translateY(var(--px-y,0px)); }
+html.m .m-img[data-parallax] > img{ --px-scale:1.14; transform:scale(1.14) translateY(var(--px-y,0px)); will-change:transform; }
+
+/* Hero yang melebar saat dimuat */
+html.m [data-expand]{ clip-path:inset(6% 5% 6% 5% round 32px); transition:clip-path 1600ms var(--m-ease) 200ms; }
+html.m [data-expand].is-in{ clip-path:inset(0 0 0 0 round 32px); }
+
+/* Skala saat di-scroll */
+html.m [data-scale-scroll]{ transform:scale(var(--s,.86)); transform-origin:50% 0; will-change:transform; }
+
+/* Header masuk dari atas */
+html.m [data-drop]{ transform:translateY(-120%); opacity:0; transition:transform 900ms var(--m-ease) 100ms, opacity 600ms linear 100ms; }
+html.m [data-drop].is-in{ transform:none; opacity:1; }
+
+/* Kartu terangkat + gambar zoom saat hover */
+html.m [data-lift]{ transition:transform 500ms var(--m-ease), box-shadow 500ms var(--m-ease), border-color 300ms; }
+html.m [data-lift]:hover{ transform:translateY(-6px); box-shadow:0 18px 40px rgba(34,27,24,.10); }
+html.m [data-lift] .m-img > img{ transition:transform 900ms var(--m-ease); }
+html.m [data-lift]:hover .m-img > img{ transform:scale(1.06); }
+
+/* Tombol magnetik */
+html.m [data-magnetic]{ transition:transform 500ms var(--m-ease); }
+
+/* Garis bawah yang menggambar diri (nav & link) */
+html.m [data-underline] a{ text-decoration:none!important; background:linear-gradient(currentColor,currentColor) 0 100% / 0 1.5px no-repeat; transition:background-size 500ms var(--m-ease); padding-bottom:2px; }
+html.m [data-underline] a:hover, html.m [data-underline] a:focus-visible{ background-size:100% 1.5px; }
+
+/* Marquee (dengan tombol jeda — WCAG 2.2.2) */
+.m-marquee{ display:flex; align-items:center; gap:16px; width:100%; }
+.m-marquee-viewport{ flex:1; overflow:hidden; -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent); mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent); }
+.m-marquee-track{ display:flex; width:max-content; gap:64px; align-items:center; }
+html.m .m-marquee-track{ animation:m-marquee var(--m-marquee-dur,40s) linear infinite; }
+.m-marquee.is-paused .m-marquee-track{ animation-play-state:paused; }
+@keyframes m-marquee{ to{ transform:translateX(calc(-50% - 32px)); } }
+.m-pause{ flex:none; width:40px; height:40px; border-radius:999px; border:1px solid currentColor; background:transparent; color:inherit; display:flex; align-items:center; justify-content:center; cursor:pointer; }
+html:not(.m) .m-pause{ display:none; }
+
+/* Penggaris tumbuh kembang (Arah A) */
+html.m [data-ruler] > *{ transition:border-color 400ms, border-width 400ms; }
+html.m [data-ruler] > * span{ transition:color 400ms, font-weight 400ms; }
+
+/* Bilah progres baca */
+.m-progress{ position:fixed; left:0; top:0; height:3px; width:100%; transform-origin:0 50%; transform:scaleX(0); background:var(--m-progress,#B4474A); z-index:50; pointer-events:none; }
+html:not(.m) .m-progress{ display:none; }
+
+/* Tombol matikan animasi */
+.m-toggle{ position:fixed; right:20px; bottom:20px; z-index:60; display:inline-flex; align-items:center; gap:8px; padding:10px 16px; border-radius:999px; border:1px solid rgba(0,0,0,.15); background:#fff; color:#1d1d1d; font:600 14px/20px system-ui,sans-serif; cursor:pointer; box-shadow:0 6px 20px rgba(0,0,0,.08); }
+.m-toggle:focus-visible{ outline:3px solid #1d1d1d; outline-offset:3px; }

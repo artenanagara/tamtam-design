@@ -1,0 +1,7 @@
+{
+  "redirects": [
+    { "source": "/", "destination": "/docs/eksplorasi/compare.html", "permanent": false },
+    { "source": "/v6", "destination": "/docs/eksplorasi/directions/f-santai-v6.html", "permanent": false },
+    { "source": "/v5", "destination": "/docs/eksplorasi/directions/e-ceria-v5.html", "permanent": false }
+  ]
+}
